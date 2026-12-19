@@ -9,7 +9,6 @@
         "resolveJsonModule": true,
         "allowJs": true,
         "checkJs": true,
-        "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
         "strict": true,
         "skipLibCheck": true,

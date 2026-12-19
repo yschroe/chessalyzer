@@ -68,9 +68,9 @@ async function invalidConfigs() {
     // @ts-expect-error runs must be non-empty
     await analyzePGN('x', { runs: [] });
 
-    // @ts-expect-error filter in multi-run cannot combine with an explicit worker pool
     await analyzePGN('x', {
         workers: { count: 2 },
+        // @ts-expect-error filter in multi-run cannot combine with an explicit worker pool
         runs: [{ filter: () => true, trackers: [tiles] }],
     });
 
