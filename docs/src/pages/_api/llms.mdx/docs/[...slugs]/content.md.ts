@@ -1,5 +1,5 @@
 import { ApiContext } from 'waku/router';
-import { unstable_notFound } from 'waku/router/server';
+import { requestNotFound } from 'waku/router/server';
 
 import { getLLMText, source } from '@/lib/source';
 
@@ -9,7 +9,7 @@ export async function GET(
 ) {
     const slugs = params.slugs;
     const page = source.getPage(slugs);
-    if (!page) unstable_notFound();
+    if (!page) requestNotFound();
 
     return new Response(await getLLMText(page), {
         headers: {

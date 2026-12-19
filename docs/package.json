@@ -21,7 +21,7 @@
         "react-server-dom-webpack": "^19.3.1",
         "takumi-js": "^2.23.2",
         "use-sync-external-store": "^1.7.0",
-        "waku": "1.0.0-rc.4"
+        "waku": "1.0.0-rc.7"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",

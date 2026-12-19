@@ -8,15 +8,15 @@ import {
 } from 'fumadocs-ui/layouts/docs/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { PageProps } from 'waku/router';
-import { unstable_notFound } from 'waku/router/server';
+import { requestNotFound } from 'waku/router/server';
 
 import { getMDXComponents } from '@/components/mdx';
 import { gitConfig } from '@/lib/shared';
 import { getPageImageUrl, getPageMarkdownUrl, source } from '@/lib/source';
 
-export default function Page({ slugs }: PageProps<'/docs/[...slugs]'>) {
+export default function Page({ params: { slugs } }: PageProps<'/docs/[...slugs]'>) {
     const page = source.getPage(slugs);
-    if (!page) unstable_notFound();
+    if (!page) requestNotFound();
 
     const MDX = page.data.body;
     const markdownUrl = getPageMarkdownUrl(page).url;
