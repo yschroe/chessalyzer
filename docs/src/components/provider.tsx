@@ -8,6 +8,8 @@ export function Provider({ children }: { children: ReactNode }) {
             search={{
                 options: {
                     type: 'static',
+                    // The extension lets static hosts serve the index as JSON.
+                    api: `${import.meta.env.BASE_URL}api/search.json`,
                 },
             }}
         >
