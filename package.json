@@ -86,16 +86,16 @@
         "@types/node": "^26.6.12",
         "bumpp": "^12.3.0",
         "bun-plugin-dts": "^0.4.0",
-        "knip": "^6.56.2",
+        "knip": "^6.57.0",
         "oxfmt": "^0.83.0",
         "oxlint": "^1.98.0",
         "oxlint-tsgolint": "^7.1.2000",
         "tinybench": "^6.2.5",
         "tsx": "^4.23.16",
-        "typescript": "6.0.3"
+        "typescript": "7.1.2"
     },
     "overrides": {
-        "@types/node": "^26.6.5"
+        "dts-bundle-generator": "^10.0.0"
     },
     "engines": {
         "node": ">=22"
