@@ -13,15 +13,15 @@ import { getMDXComponents } from '@/components/mdx';
 import { gitConfig } from '@/lib/shared';
 import { getPageImageUrl, getPageMarkdownUrl, source } from '@/lib/source';
 
-export default function Page({ params: { slugs } }: PageProps<'/docs/[...slugs]'>) {
+export default async function Page({ params: { slugs } }: PageProps<'/docs/[...slugs]'>) {
     const page = source.getPage(slugs);
     // Only slugs from `staticPaths` are rendered; the router answers all others with a 404.
     if (!page) throw new Error(`No docs page found for "${slugs.join('/')}"`);
 
-    const MDX = page.data.body;
+    const { body: MDX, toc } = await page.data.load();
     const markdownUrl = getPageMarkdownUrl(page).url;
     return (
-        <DocsPage toc={page.data.toc}>
+        <DocsPage toc={toc}>
             <meta property="og:image" content={getPageImageUrl(page)} />
             <DocsTitle>{page.data.title}</DocsTitle>
             <DocsDescription className="mb-0">{page.data.description}</DocsDescription>

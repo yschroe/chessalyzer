@@ -12,9 +12,9 @@
         "lint": "oxlint"
     },
     "dependencies": {
-        "fumadocs-core": "16.17.8",
-        "fumadocs-mdx": "15.4.10",
-        "fumadocs-ui": "npm:@fumadocs/base-ui@16.17.8",
+        "fumadocs-core": "17.0.2",
+        "fumadocs-mdx": "^16.1.6",
+        "fumadocs-ui": "17.0.2",
         "lucide-react": "^1.94.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
