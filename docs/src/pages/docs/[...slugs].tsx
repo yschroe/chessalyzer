@@ -8,7 +8,6 @@ import {
 } from 'fumadocs-ui/layouts/docs/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { PageProps } from 'waku/router';
-import { requestNotFound } from 'waku/router/server';
 
 import { getMDXComponents } from '@/components/mdx';
 import { gitConfig } from '@/lib/shared';
@@ -16,7 +15,8 @@ import { getPageImageUrl, getPageMarkdownUrl, source } from '@/lib/source';
 
 export default function Page({ params: { slugs } }: PageProps<'/docs/[...slugs]'>) {
     const page = source.getPage(slugs);
-    if (!page) requestNotFound();
+    // Only slugs from `staticPaths` are rendered; the router answers all others with a 404.
+    if (!page) throw new Error(`No docs page found for "${slugs.join('/')}"`);
 
     const MDX = page.data.body;
     const markdownUrl = getPageMarkdownUrl(page).url;

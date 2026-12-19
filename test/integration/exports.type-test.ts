@@ -1,7 +1,7 @@
 /**
  * Compile-only package export contract — enforced by `bun run typecheck`.
  */
-/* oxlint-disable eslint/no-unused-vars -- negative export checks use unused type aliases */
+/* oxlint-disable eslint/no-unused-vars -- export checks only need to compile, so their bindings stay unused */
 
 import type {
     AnalyzeOptions,
@@ -51,16 +51,3 @@ type ReplaySquare = import('chessalyzer/replay').Square;
 
 // @ts-expect-error HeatmapSquare was flattened into the HeatmapFn argument object
 type RemovedHeatmapSquare = import('chessalyzer/trackers').HeatmapSquare;
-
-void replayBoard;
-void replayMode;
-void square;
-void action;
-void heatmap;
-void heatmapFn;
-void heatmapPiece;
-void runResult;
-void workerOpts;
-void run;
-void filter;
-void instance;

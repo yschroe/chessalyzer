@@ -28,14 +28,14 @@ describe('Filtering', () => {
         expect(data.gameCount).toBe(3);
     });
 
-    it('rejects filter with an explicit worker pool', () => {
+    it('rejects filter with an explicit worker pool', async () => {
         const options = {
             filter: (game: ParsedGame) => game.result === '1-0',
             workers: 2,
         };
 
         // @ts-expect-error - test case
-        expect(analyzePGN(fixturePath('results-mix'), options)).rejects.toThrow(
+        await expect(analyzePGN(fixturePath('results-mix'), options)).rejects.toThrow(
             'filter cannot be used with worker threads',
         );
     });

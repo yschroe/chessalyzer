@@ -252,7 +252,7 @@ describe('readPgnChunks equivalence with the line reader', () => {
 
     it('rejects when the file does not exist', async () => {
         const missing = join(tmpdir(), 'chessalyzer-missing-file.pgn');
-        expect(collectChunks(missing, {})).rejects.toThrow();
+        await expect(collectChunks(missing, {})).rejects.toThrow();
     });
 });
 
