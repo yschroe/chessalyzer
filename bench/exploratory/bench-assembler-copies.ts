@@ -54,7 +54,12 @@ const strategies: Strategy[] = [
 ];
 
 /** Assemble move arrays for `games` games, each spanning `lines` movetext lines. */
-function assemble(strategy: Strategy, gameLines: string[], games: number, counter: { copied: number }) {
+function assemble(
+    strategy: Strategy,
+    gameLines: string[],
+    games: number,
+    counter: { copied: number },
+) {
     let total = 0;
     for (let g = 0; g < games; g++) {
         let moves: string[] = [];
@@ -86,7 +91,9 @@ const workloads = [
 function wrap(line: string, parts: number): string[] {
     const tokens = line.split(' ');
     const size = Math.ceil(tokens.length / parts);
-    return Array.from({ length: parts }, (_, i) => tokens.slice(i * size, (i + 1) * size).join(' '));
+    return Array.from({ length: parts }, (_, i) =>
+        tokens.slice(i * size, (i + 1) * size).join(' '),
+    );
 }
 
 const results = [];
